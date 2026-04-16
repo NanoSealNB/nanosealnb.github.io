@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NanoSeal NB | Surface protection & modern concrete care</title>
+  <meta name="description" content="NanoSeal NB provides credible surface protection and treatment services across New Brunswick with a modern, executive-ready approach." />
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #16213e;
+      --muted: #4f5d75;
+      --border: #e6eef6;
+      --accent: #1a73e8;
+      --accent2: #0b5cd7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: radial-gradient(60% 60% at 30% 30%, rgba(26, 115, 232, 0.35), rgba(26, 115, 232, 0.1));
+      border: 1px solid var(--border);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav li {
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+
+    nav li:hover {
+      background: rgba(26, 115, 232, 0.06);
+      color: var(--text);
+    }
+
+    main {
+      padding-bottom: 64px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin: 0 0 10px;
+      letter-spacing: -0.4px;
+    }
+
+    .section-body {
+      margin: 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(26, 115, 232, 0.05) 70%, rgba(26, 115, 232, 0.03) 100%);
+      padding: 72px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .h1 {
+      font-size: clamp(32px, 3.25vw, 52px);
+      margin: 0 0 10px;
+      letter-spacing: -0.8px;
+      line-height: 1.08;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .kicker .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      font-size: 14px;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(26, 115, 232, 0.35);
+      background: rgba(26, 115, 232, 0.06);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent2);
+      border-color: var(--accent2);
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-card h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .hero-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cards {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .bullet {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .bullet b {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .bullet span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tick {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(26, 115, 232, 0.12);
+      border: 1px solid rgba(26, 115, 232, 0.25);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .tick svg {
+      width: 13px;
+      height: 13px;
+      fill: var(--accent);
+    }
+
+    .service-grid {
+      margin-top: 20px;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .service-grid .card {
+      padding: 16px;
+    }
+
+    .ai {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    .ai .wrap {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+
+    .ai-note {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      background: linear-gradient(180deg, rgba(26, 115, 232, 0.04), #ffffff);
+    }
+
+    .contact .wrap {
+      padding-top: 56px;
+      padding-bottom: 56px;
+      text-align: center;
+    }
+
+    .contact .section-title {
+      margin-bottom: 10px;
+    }
+
+    .contact .section-body {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 70ch;
+    }
+
+    .foot {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      header {
+        position: static;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>NanoSeal NB</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#what">What we do</a></li>
+            <li><a href="#why">Why NanoSeal NB</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#ai">Future-ready</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn primary" href="#contact">Talk to us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">
+              <span class="dot" aria-hidden="true"></span>
+              <span>New Brunswick surface protection & treatment</span>
+            </div>
+            <h1 class="h1" id="hero-title">Modern protection for concrete, stone, and surfaces that matter.</h1>
+            <p class="section-body">
+              NanoSeal NB helps organizations protect surfaces, improve longevity, and support cleaner, more resilient infrastructure with a professional, practical approach.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="mailto:info@nanosealnb.com?subject=NanoSeal%20NB%20Inquiry">Request a quote</a>
+              <a class="btn" href="#what">How it works</a>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="NanoSeal NB highlights">
+            <h3>Executive-ready delivery</h3>
+            <p>Clear scope, measurable outcomes, and dependable service—built for partnerships across NB.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <h2 class="section-title" id="what-title">What NanoSeal NB does</h2>
+        <p class="section-body">
+          We provide surface protection and treatment for concrete and other materials—focused on durability, appearance, and long-term performance, with lightweight execution that fits real-world operations.
+        </p>
+      </div>
+    </section>
+
+    <section id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <h2 class="section-title" id="why-title">Why choose NanoSeal NB</h2>
+            <p class="section-body">
+              We balance credibility with innovation, delivering practical results that support New Brunswick partners and projects.
+            </p>
+            <div class="list" role="list">
+              <div class="bullet" role="listitem">
+                <div class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 16 16">
+                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <b>Trusted partner mindset</b>
+                  <span>Transparent communication, clear expectations, and reliable follow-through.</span>
+                </div>
+              </div>
+
+              <div class="bullet" role="listitem">
+                <div class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 16 16">
+                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <b>Innovation with purpose</b>
+                  <span>Lightweight tech and modern methods where they add real value.</span>
+                </div>
+              </div>
+
+              <div class="bullet" role="listitem">
+                <div class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 16 16">
+                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <b>Practical outcomes</b>
+                  <span>Protection that supports aesthetics, maintenance, and longevity.</span>
+                </div>
+              </div>
+
+              <div class="bullet" role="listitem">
+                <div class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 16 16">
+                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <b>Local strength</b>
+                  <span>Built around New Brunswick needs and timelines.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards" aria-label="Value highlights">
+            <div class="card">
+              <h3>Dependable service</h3>
+              <p>Professional planning and execution designed to integrate smoothly with operations.</p>
+            </div>
+            <div class="card">
+              <h3>Surface performance</h3>
+              <p>Protection that helps extend useful life and support better looking, easier-to-maintain spaces.</p>
+            </div>
+            <div class="card">
+              <h3>Responsive approach</h3>
+              <p>Quick, clear updates so leadership stays informed with minimal overhead.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 class="section-title" id="services-title">Services & capabilities</h2>
+        <p class="section-body">A simple, credible suite of services—easy to scope and built for outcomes.</p>
+        <div class="service-grid" aria-label="Service cards">
+          <div class="card">
+            <h3>Surface protection</h3>
+            <p>Durable protective approaches for concrete and other surfaces.</p>
+          </div>
+          <div class="card">
+            <h3>Treatment + enhancement</h3>
+            <p>Support appearance and longevity with practical, maintainable solutions.</p>
+          </div>
+          <div class="card">
+            <h3>Project scoping</h3>
+            <p>Clear scope, timing, and deliverables for executive-ready planning.</p>
+          </div>
+          <div class="card">
+            <h3>Partnership delivery</h3>
+            <p>Designed for repeatable engagements across public and private projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <h2 class="section-title" id="ai-title">AI-driven, future-ready positioning</h2>
+        <p class="section-body">
+          NanoSeal NB uses AI as a practical tool: compare options, surface insights, and support better planning. The goal is operational advantage—without gimmicks.
+        </p>
+        <div class="ai-note" role="note">We keep the stack simple so the experience stays fast, maintainable, and trusted.</div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 class="section-title" id="contact-title">Contact / CTA</h2>
+        <p class="section-body">
+          Ready for a short, executive-level conversation? Let's discuss fit, timelines, and next steps.
+        </p>
+        <div class="actions" aria-label="Contact actions">
+          <a class="btn primary" href="mailto:info@nanosealnb.com?subject=NanoSeal%20NB%20Inquiry">Request a quote</a>
+          <a class="btn secondary" href="#top">Back to top</a>
+        </div>
+        <div class="foot" aria-label="Footer">
+          <div>NanoSeal NB</div>
+          <div>© 2026 · Static landing page optimized for GitHub Pages</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      const id = link.getAttribute('href').slice(1);
+      if (!id) return;
+
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      event.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
