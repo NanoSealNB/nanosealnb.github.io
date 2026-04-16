@@ -3,88 +3,74 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NanoSeal NB | Professional surface protection across New Brunswick</title>
-  <meta name="description" content="NanoSeal NB provides professional surface protection and treatment services across New Brunswick, including Fredericton, Moncton, and Saint John. Request a quote and learn about areas served, services, and our GoNano partnership." />
-  <meta name="keywords" content="NanoSeal NB, surface protection, sealing, concrete sealer, roof shingles, wood deck sealer, Fredericton, Moncton, Saint John, New Brunswick, GoNano partner" />
+  <title>NanoSeal NB | Surface protection across New Brunswick</title>
+  <meta name="description" content="NanoSeal NB provides professional surface protection services across New Brunswick, including Fredericton, Moncton, Saint John, and surrounding communities. Learn about services, areas served, and request a quote through our official site." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://nanosealnb.github.io/" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nanosealnb.github.io/" />
-  <meta property="og:title" content="NanoSeal NB | Professional surface protection across New Brunswick" />
-  <meta property="og:description" content="Request a quote from NanoSeal NB. We protect surfaces across NB including Fredericton, Moncton, and Saint John." />
+  <meta property="og:title" content="NanoSeal NB | Surface protection across New Brunswick" />
+  <meta property="og:description" content="Professional protection for concrete, roofing, wood, and exterior surfaces across New Brunswick." />
   <meta property="og:image" content="https://nanosealnb.ca/wp-content/uploads/2025/12/Nano-Seal-Logo-300x142.webp" />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NanoSeal NB" />
-  <meta name="twitter:description" content="Professional surface protection across New Brunswick." />
+  <meta name="twitter:description" content="Surface protection across New Brunswick." />
   <meta name="twitter:image" content="https://nanosealnb.ca/wp-content/uploads/2025/12/Nano-Seal-Logo-300x142.webp" />
 
-  <!-- Structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "NanoSeal NB",
-    "url": "https://nanosealnb.github.io/",
-    "image": "https://nanosealnb.ca/wp-content/uploads/2025/12/Nano-Seal-Logo-300x142.webp",
-    "description": "Professional surface protection services across New Brunswick.",
-    "areaServed": [
-      "Fredericton, NB",
-      "Moncton, NB",
-      "Saint John, NB"
-    ],
-    "sameAs": [
-      "https://nanosealnb.ca/",
-      "https://gonano.com/en/articles"
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
 
-  <!-- Leaflet -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+e2atfwrZkHstS1N4ZtsjP9ELiwHkEUCqwg2J0+gI=" crossorigin="" />
-
-  <link rel="icon" href="data:," />
   <style>
     :root {
-      --navy: #071a2c;
-      --navy2: #0b2540;
-      --orange: #f58220;
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --muted: #4e5c70;
-      --border: #e3eaf4;
+      --bg-1: #0b2d3a;
+      --bg-2: #071c24;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.14);
+      --text: #eaf5ff;
+      --muted: rgba(234,245,255,0.78);
+      --accent: #ff6a00;
+      --accent-2: #ff8b33;
+      --dark: #09141a;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--navy2);
-      line-height: 1.55;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      line-height: 1.6;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
 
     header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(11,45,58,0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      padding: 14px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      padding: 16px 0;
       flex-wrap: wrap;
     }
 
@@ -100,569 +86,629 @@
       height: 38px;
       width: auto;
       display: block;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.25));
     }
 
     nav ul {
       display: flex;
+      gap: 14px;
       list-style: none;
-      gap: 12px;
       margin: 0;
       padding: 0;
-      font-size: 14px;
-      color: var(--muted);
       flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    nav li {
-      padding: 6px 8px;
-      border-radius: 8px;
-    }
-
-    nav li:hover {
-      background: rgba(245, 130, 32, 0.10);
-      color: var(--navy);
-    }
+    nav a:hover { color: #fff; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: transparent;
       font-weight: 800;
-      letter-spacing: 0.2px;
       font-size: 14px;
-      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+      transition: 0.18s ease;
     }
 
     .btn:hover {
+      background: rgba(255,255,255,0.06);
       transform: translateY(-1px);
-      background: rgba(245, 130, 32, 0.08);
-      border-color: rgba(245, 130, 32, 0.35);
     }
 
     .btn.primary {
-      background: linear-gradient(135deg, var(--orange), #ff9f45);
-      color: #fff;
-      border-color: rgba(245, 130, 32, 0.4);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a0f06;
     }
 
     .btn.primary:hover {
-      background: linear-gradient(135deg, #ff9f45, var(--orange));
-      border-color: rgba(245, 130, 32, 0.55);
+      background: var(--accent-2);
+      border-color: var(--accent-2);
     }
 
-    main { padding-bottom: 56px; }
-
-    section { padding: 56px 0; }
+    main section {
+      padding: 64px 0;
+    }
 
     .hero {
+      padding: 72px 0 48px;
       background:
-        radial-gradient(700px 300px at 10% 0%, rgba(245, 130, 32, 0.22), rgba(245, 130, 32, 0) 55%),
-        radial-gradient(600px 260px at 70% 0%, rgba(7, 26, 44, 0.16), rgba(7, 26, 44, 0) 55%),
-        #fff;
-      padding: 72px 0 40px;
+        radial-gradient(900px 380px at 10% 0%, rgba(255,106,0,0.18), rgba(255,106,0,0) 55%),
+        radial-gradient(700px 320px at 85% 0%, rgba(255,255,255,0.07), rgba(255,255,255,0) 55%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
       align-items: center;
     }
 
-    .kicker {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 8px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255,255,255,0.04);
       color: var(--muted);
       font-size: 13px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .kicker .dot {
+    .dot {
       width: 8px;
       height: 8px;
-      border-radius: 999px;
-      background: var(--orange);
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    .hero h1 {
-      font-size: clamp(32px, 3.35vw, 54px);
-      margin: 0 0 10px;
-      letter-spacing: -0.8px;
+    h1 {
+      font-size: clamp(34px, 4vw, 56px);
       line-height: 1.08;
+      margin: 0 0 12px;
+      letter-spacing: -0.9px;
     }
 
-    .section-title {
-      font-size: 32px;
-      margin: 0 0 10px;
-      letter-spacing: -0.4px;
-    }
-
-    .section-body {
+    .lead {
       margin: 0;
       color: var(--muted);
-      max-width: 70ch;
+      max-width: 64ch;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card,
+    .panel,
+    .card,
+    .cta-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
     }
 
     .hero-card {
-      background: var(--card);
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      padding: 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+      padding: 20px;
     }
 
-    .hero-card h3 { margin: 0; font-size: 16px; }
-    .hero-card p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
-
-    .cards {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    .hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
     }
 
-    .card {
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      padding: 18px;
-    }
-
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .list {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .bullet {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .bullet b { font-size: 14px; display: block; margin-bottom: 2px; }
-    .bullet span { font-size: 14px; color: var(--muted); }
-
-    .tick {
-      width: 22px;
-      height: 22px;
-      border-radius: 8px;
-      background: rgba(245, 130, 32, 0.10);
-      border: 1px solid rgba(245, 130, 32, 0.25);
-      display: grid;
-      place-items: center;
-      margin-top: 2px;
-    }
-
-    .tick svg {
-      width: 13px;
-      height: 13px;
-      fill: var(--orange);
-    }
-
-    .service-grid {
-      margin-top: 20px;
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .ai-note {
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      padding: 16px;
-      background: var(--bg);
+    .hero-card p {
+      margin: 0;
       color: var(--muted);
       font-size: 14px;
     }
 
-    .map-grid {
+    .stats {
+      margin-top: 18px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 2.6vw, 40px);
+      margin: 0 0 10px;
+      letter-spacing: -0.6px;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .grid-4 {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 22px;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .areas-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 18px;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     #areas-map {
-      height: 320px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
+      height: 360px;
+      width: 100%;
+      border-radius: 18px;
       overflow: hidden;
-      background: #fff;
-    }
-
-    .areas-box {
-      background: #fff;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: #d9e7ef;
     }
 
-    .areas-box h3 { margin-top: 0; }
+    .panel {
+      padding: 18px;
+    }
 
-    .areas-box ul {
-      list-style: none;
-      padding: 0;
+    .panel h3 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .community-list {
       margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
       display: grid;
-      gap: 6px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
     }
 
-    .areas-box li { font-size: 14px; color: var(--muted); }
-
-    .contact {
-      background: linear-gradient(180deg, rgba(245, 130, 32, 0.08), #fff);
+    .community-list li {
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .contact .wrap { padding-top: 56px; padding-bottom: 56px; text-align: center; }
-    .contact .section-body { margin-left: auto; margin-right: auto; max-width: 70ch; }
-    .foot { margin-top: 18px; display: flex; justify-content: center; gap: 16px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; }
-      .two-col { grid-template-columns: 1fr; }
-      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .map-grid { grid-template-columns: 1fr; }
-      header { position: static; }
+    .ticks {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
+    .tick {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .tick-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,106,0,0.16);
+      color: var(--accent);
+      flex: 0 0 24px;
+      font-weight: 900;
+    }
+
+    .tick b {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 15px;
+    }
+
+    .tick span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mini-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mini-link {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cta {
+      padding-bottom: 72px;
+    }
+
+    .cta-panel {
+      padding: 28px;
+      text-align: center;
+      background:
+        radial-gradient(500px 220px at 15% 0%, rgba(255,106,0,0.18), rgba(255,106,0,0) 60%),
+        rgba(255,255,255,0.05);
+    }
+
+    .cta-panel p {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 10px auto 0;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      padding: 18px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .areas-layout,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .community-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      header {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .community-list {
+        grid-template-columns: 1fr;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 28px));
+      }
     }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "name": "NanoSeal NB",
+        "url": "https://nanosealnb.github.io/",
+        "image": "https://nanosealnb.ca/wp-content/uploads/2025/12/Nano-Seal-Logo-300x142.webp",
+        "description": "Professional surface protection services across New Brunswick.",
+        "areaServed": [
+          "Fredericton, NB",
+          "Moncton, NB",
+          "Saint John, NB",
+          "New Brunswick"
+        ],
+        "sameAs": [
+          "https://nanosealnb.ca/"
+        ]
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Surface protection and treatment",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "NanoSeal NB"
+        },
+        "areaServed": "New Brunswick"
+      }
+    ]
+  }
+  </script>
 </head>
+
 <body>
   <header id="top">
     <div class="wrap">
       <div class="nav">
-        <a class="brand" href="#top" aria-label="NanoSeal NB home">
-          <img src="https://nanosealnb.ca/wp-content/uploads/2025/12/Nano-Seal-Logo-300x142.webp" alt="NanoSeal NB logo" loading="lazy" />
+        <a class="brand" href="#top" aria-label="NanoSeal NB">
+          <img src="https://nanosealnb.ca/wp-content/uploads/2025/12/Nano-Seal-Logo-300x142.webp" alt="NanoSeal NB logo" />
           <span>NanoSeal NB</span>
         </a>
 
-        <nav aria-label="Primary">
+        <nav aria-label="Primary navigation">
           <ul>
-            <li><a href="#what">What we do</a></li>
-            <li><a href="#areas">Areas served</a></li>
-            <li><a href="#why">Why NanoSeal NB</a></li>
             <li><a href="#services">Services</a></li>
+            <li><a href="#areas">Areas Served</a></li>
+            <li><a href="#why">Why NanoSeal NB</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
 
-        <a class="btn primary" href="https://nanosealnb.ca/contact/" rel="noopener" target="_blank">Request a quote</a>
+        <a class="btn primary" href="https://nanosealnb.ca/contact/" target="_blank" rel="noopener">Request a quote</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero">
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <div class="kicker">
+            <div class="eyebrow">
               <span class="dot" aria-hidden="true"></span>
-              <span>New Brunswick surface protection & treatment</span>
+              <span>Professional surface protection across New Brunswick</span>
             </div>
 
-            <h1 id="hero-title">Professional surface protection, done right across NB.</h1>
-            <p class="section-body">
-              We protect concrete, roofing, wood, and high-value surfaces with a professional approach, clean execution, and clear communication.
+            <h1>Protecting concrete, roofing, wood, and exterior surfaces across NB.</h1>
+            <p class="lead">
+              NanoSeal NB helps property owners and operators protect high-value surfaces with practical treatment solutions and local service across Fredericton, Moncton, Saint John, and surrounding communities.
             </p>
 
-            <div class="actions">
-              <a class="btn primary" href="https://nanosealnb.ca/contact/" rel="noopener" target="_blank">Request a quote</a>
-              <a class="btn" href="#what">How it works</a>
-              <a class="btn" href="https://nanosealnb.ca/" rel="noopener" target="_blank">nanosealnb.ca</a>
+            <div class="hero-actions">
+              <a class="btn primary" href="https://nanosealnb.ca/contact/" target="_blank" rel="noopener">Request a quote</a>
+              <a class="btn" href="https://nanosealnb.ca/" target="_blank" rel="noopener">Visit official site</a>
             </div>
           </div>
 
-          <aside class="hero-card" aria-label="NanoSeal NB highlights">
-            <h3>Trusted branding. Professional delivery.</h3>
-            <p>Modern, presentable landing pages optimized for search and built to match our official brand.</p>
+          <aside class="hero-card" aria-label="Highlights">
+            <h2>Support for the official NanoSeal NB site</h2>
+            <p>
+              This page helps people learn what NanoSeal NB offers and routes quotes to the official website.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>NB</strong>
+                <span>Service focus</span>
+              </div>
+              <div class="stat">
+                <strong>4</strong>
+                <span>Core services</span>
+              </div>
+              <div class="stat">
+                <strong>1</strong>
+                <span>Quote destination</span>
+              </div>
+            </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <section id="what" aria-labelledby="what-title">
+    <section id="services">
       <div class="wrap">
-        <h2 class="section-title" id="what-title">What NanoSeal NB does</h2>
-        <p class="section-body">
-          NanoSeal NB delivers a scoped, professional surface protection service—focused on durability, appearance, and long-term performance—with clean documentation and credible positioning.
+        <h2 class="section-title">What NanoSeal NB does</h2>
+        <p class="section-copy">
+          Practical surface protection services for longer life, cleaner presentation, and better durability across residential, commercial, and institutional environments.
         </p>
 
-        <div class="cards" aria-label="How it works">
+        <div class="grid-4">
           <div class="card">
-            <h3>Assess</h3>
-            <p>Understand surface condition and constraints: traffic, weather exposure, and desired finish.</p>
+            <h3>Concrete protection</h3>
+            <p>Protect and treat concrete surfaces exposed to moisture, traffic, salt, and seasonal wear.</p>
           </div>
           <div class="card">
-            <h3>Prepare</h3>
-            <p>Clean, inspect, and prep the surface so protection products can bond and last.</p>
+            <h3>Roof treatment</h3>
+            <p>Support roof appearance and longevity with treatment approaches suited to New Brunswick conditions.</p>
           </div>
           <div class="card">
-            <h3>Protect</h3>
-            <p>Apply the right system for the material, then confirm coverage and next steps.</p>
+            <h3>Wood surface care</h3>
+            <p>Help decks, fences, and other wood surfaces resist weathering and maintain their look longer.</p>
+          </div>
+          <div class="card">
+            <h3>Exterior surface support</h3>
+            <p>Apply practical protection methods for high-visibility and high-use exterior surfaces.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="areas" aria-labelledby="areas-title">
+    <section id="areas">
       <div class="wrap">
-        <h2 class="section-title" id="areas-title">Areas served</h2>
-        <p class="section-body">
-          We cover Fredericton, Moncton, Saint John, and surrounding communities.
+        <h2 class="section-title">Areas served</h2>
+        <p class="section-copy">
+          NanoSeal NB serves Fredericton, Moncton, Saint John, and surrounding communities. Use the official website to request service availability for your area.
         </p>
 
-        <div class="map-grid">
-          <div id="areas-map" aria-label="Map of areas served"></div>
+        <div class="areas-layout">
+          <div id="areas-map" aria-label="Map of service areas"></div>
 
-          <div class="areas-box" aria-label="List of areas served">
-            <h3>Community list</h3>
-            <ul>
+          <div class="panel">
+            <h3>Core communities</h3>
+            <ul class="community-list">
               <li><strong>Fredericton</strong></li>
               <li>Oromocto</li>
               <li>Lincoln</li>
               <li>New Maryland</li>
               <li>Hanwell</li>
               <li>Minto</li>
-              <li>Burton</li>
-              <li>Nashwaaksis</li>
-              <li>Marysville</li>
-              <li>Devon</li>
-              <li>Keswick</li>
-              <li>Kingsclear</li>
-              <li>Rusagonis</li>
-              <li>Waasis</li>
-              <li>Fredericton Junction</li>
-              <li>Gagetown</li>
-              <li>Nackawic</li>
-              <li>Harvey</li>
-              <li>Stanley</li>
-              <li>Taymouth</li>
               <li><strong>Moncton</strong></li>
               <li>Dieppe</li>
               <li>Riverview</li>
               <li>Shediac</li>
-              <li>Salisbury</li>
               <li>Sackville</li>
               <li>Memramcook</li>
-              <li>Bouctouche</li>
-              <li>Cap-Pelé</li>
-              <li>Ammon</li>
-              <li>Irishtown</li>
-              <li>Boundary Creek</li>
-              <li>Coverdale</li>
-              <li>Petitcodiac</li>
-              <li>Hillsborough</li>
               <li><strong>Saint John</strong></li>
               <li>Quispamsis</li>
               <li>Rothesay</li>
               <li>Hampton</li>
               <li>Grand Bay-Westfield</li>
               <li>Sussex</li>
-              <li>St. Martins</li>
-              <li>Fundy-St. Martins</li>
-              <li>Saint Andrews</li>
-              <li>Grand Bay</li>
-              <li>Westfield</li>
-              <li>Musquash</li>
-              <li>Kingston</li>
-              <li>Lepreau</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="why" aria-labelledby="why-title">
+    <section id="why">
       <div class="wrap">
-        <div class="two-col">
-          <div>
-            <h2 class="section-title" id="why-title">Why choose NanoSeal NB</h2>
-            <p class="section-body">
-              We match brand professionalism with real-world delivery: practical, presentable, and built for repeatable engagements.
-            </p>
-
-            <div class="list" role="list">
-              <div class="bullet" role="listitem">
-                <div class="tick" aria-hidden="true">
-                  <svg viewBox="0 0 16 16">
-                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <b>Brand-consistent experience</b>
-                  <span>Logo, colours, and tone aligned to our official site.</span>
-                </div>
-              </div>
-
-              <div class="bullet" role="listitem">
-                <div the="tick" aria-hidden="true">
-                  <svg viewBox="0 0 16 16">
-                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <b>Clear CTAs (without internal notes)</b>
-                  <span>Straightforward contact path to request a quote.</span>
-                </div>
-              </div>
-
-              <div class="bullet" role="listitem">
-                <div class="tick" aria-hidden="true">
-                  <svg viewBox="0 0 16 16">
-                    <path d="M6.3 11.2 3.4 8.3l-1.1 1.1L6.3 13.4l7.4-7.4-1.1-1.1z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <b>Built for search</b>
-                  <span>Structured data, meta tags, and internal blog content.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cards" aria-label="Value highlights">
-            <div class="card">
-              <h3>Dependable service</h3>
-              <p>Designed to fit operations and schedules across NB.</p>
-            </div>
-            <div class="card">
-              <h3>Surface performance</h3>
-              <p>Protection that helps extend useful life and reduce rework.</p>
-            </div>
-            <div class="card">
-              <h3>Responsive approach</h3>
-              <p>Clear updates so stakeholders stay informed with minimal overhead.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <h2 class="section-title" id="services-title">Services</h2>
-        <p class="section-body">Credible services scoped for measurable outcomes.</p>
-        <div class="service-grid" aria-label="Service cards">
-          <div class="card">
-            <h3>Roof shingles</h3>
-            <p>Protect shingles to support appearance and performance.</p>
-          </div>
-          <div class="card">
-            <h3>Concrete</h3>
-            <p>Seal and protect concrete in residential, commercial, and municipal contexts.</p>
-          </div>
-          <div class="card">
-            <h3>Wood</h3>
-            <p>Protect wood decks, fences, and exterior features.</p>
-          </div>
-          <div class="card">
-            <h3>Commercial membranes</h3>
-            <p>Protect and maintain membrane surfaces with professional application.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ai" class="ai" aria-labelledby="ai-title">
-      <div class="wrap">
-        <h2 class="section-title" id="ai-title">SEO-first & partnership-ready</h2>
-        <p class="section-body">
-          This landing is intentionally optimized for search and includes a dedicated blog section at <strong>https://nanosealnb.github.io/blog/</strong> with paraphrased GoNano partner content.
+        <h2 class="section-title">Why choose NanoSeal NB</h2>
+        <p class="section-copy">
+          Simple, customer-facing content with a direct path to the official NanoSeal NB site for quotes and next steps.
         </p>
-        <div class="ai-note" role="note">Proud to be GoNano partners.</div>
+
+        <div class="ticks">
+          <div class="tick">
+            <div class="tick-mark">✓</div>
+            <div>
+              <b>New Brunswick focus</b>
+              <span>Designed around NB communities and practical surface protection needs.</span>
+            </div>
+          </div>
+
+          <div class="tick">
+            <div class="tick-mark">✓</div>
+            <div>
+              <b>Clear positioning</b>
+              <span>Direct copy, clear links, and one quote path.</span>
+            </div>
+          </div>
+
+          <div class="tick">
+            <div class="tick-mark">✓</div>
+            <div>
+              <b>Search-friendly landing page</b>
+              <span>Fast, lightweight, responsive, and designed for discoverability.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-links">
+          <a class="mini-link" href="/blog/">Read the blog</a>
+          <a class="mini-link" href="https://nanosealnb.ca/" target="_blank" rel="noopener">Go to official site</a>
+          <a class="mini-link" href="https://nanosealnb.ca/contact/" target="_blank" rel="noopener">Request service</a>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <section class="cta" id="contact">
       <div class="wrap">
-        <h2 class="section-title" id="contact-title">Contact</h2>
-        <p class="section-body">
-          Ready to request a quote or discuss scope? Visit our official contact page.
-        </p>
-        <div class="actions" aria-label="Contact actions">
-          <a class="btn primary" href="https://nanosealnb.ca/contact/" rel="noopener" target="_blank">Request a quote</a>
-          <a class="btn" href="#top">Back to top</a>
-        </div>
-        <div class="foot" aria-label="Footer">
-          <div>NanoSeal NB</div>
-          <div>© 2026 · Public GitHub Pages landing</div>
+        <div class="cta-panel">
+          <h2 class="section-title">Ready to request a quote?</h2>
+          <p>
+            Visit the official NanoSeal NB website to request a quote or ask about service availability.
+          </p>
+
+          <div class="cta-actions">
+            <a class="btn primary" href="https://nanosealnb.ca/contact/" target="_blank" rel="noopener">Request a quote</a>
+            <a class="btn" href="https://nanosealnb.ca/" target="_blank" rel="noopener">Visit nanosealnb.ca</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j7kGPrl26k0b12YBuhO2jS4v1w4jLrQpqt1rG2U=" crossorigin=""></script>
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div>NanoSeal NB</div>
+        <div><a href="https://nanosealnb.ca/" target="_blank" rel="noopener">Official website</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
   <script>
-    // Smooth internal navigation
-    document.addEventListener('click', function (event) {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link) return;
-      const id = link.getAttribute('href').slice(1);
-      if (!id) return;
-      const el = document.getElementById(id);
-      if (!el) return;
-      event.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    // Leaflet map
-    document.addEventListener('DOMContentLoaded', function () {
+    window.addEventListener('load', function () {
       const mapEl = document.getElementById('areas-map');
-      if (!mapEl) return;
+      if (!mapEl || typeof L === 'undefined') return;
 
-      const map = L.map('areas-map', { scrollWheelZoom: false });
-      map.setView([46.35, -65.5], 7);
+      const cities = [
+        { name: 'Fredericton', coords: [45.9636, -66.6431] },
+        { name: 'Moncton', coords: [46.0878, -64.7782] },
+        { name: 'Saint John', coords: [45.2733, -66.0633] },
+        { name: 'Oromocto', coords: [45.8351, -66.4797] },
+        { name: 'Dieppe', coords: [46.0951, -64.7443] },
+        { name: 'Quispamsis', coords: [45.4327, -65.9440] }
+      ];
+
+      const map = L.map('areas-map', {
+        scrollWheelZoom: false
+      });
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
+        maxZoom: 18,
         attribution: '&copy; OpenStreetMap contributors'
       }).addTo(map);
 
-      const cities = [
-        { name: 'Fredericton', bold: true, coords: [45.9636, -66.6431] },
-        { name: 'Moncton', bold: true, coords: [46.0878, -64.7782] },
-        { name: 'Saint John', bold: true, coords: [45.2733, -66.0633] }
-      ];
-
       const bounds = [];
-      cities.forEach(c => {
-        const m = L.marker(c.coords).addTo(map);
-        m.bindPopup('<b>' + c.name + '</b>');
-        bounds.push(c.coords);
+      cities.forEach(function (city) {
+        const marker = L.marker(city.coords).addTo(map);
+        marker.bindPopup('<strong>' + city.name + '</strong>');
+        bounds.push(city.coords);
       });
 
       map.fitBounds(bounds, { padding: [30, 30] });
+      setTimeout(function () { map.invalidateSize(); }, 150);
     });
   </script>
 </body>
